@@ -1390,6 +1390,7 @@ const netSales = dailyAlcoholSales - totalExpenses;
 }
 
 
+
 function Num({ value, change, max, required = false, className = "" }) {
   const handleKeyDown = (e) => {
     const directions = {
@@ -1437,9 +1438,14 @@ function Num({ value, change, max, required = false, className = "" }) {
       onKeyDown={handleKeyDown}
       onChange={e => {
         const val = e.target.value;
-        if (/^\d*$/.test(val)) {
-          change(val);
+
+        if (!/^\d*$/.test(val)) return;
+
+        if (max !== undefined && val !== "" && Number(val) > Number(max)) {
+          return;
         }
+
+        change(val);
       }}
     />
   );
