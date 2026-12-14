@@ -934,7 +934,7 @@ async function saveExpenses() {
       <div className="login">
         <form onSubmit={login}>
           <Wine size={42} />
-          <h1>GARDEN COURT</h1>
+          <h1>ANKOLA</h1>
           <p>BAR & RESTAURANT</p>
           <h2>Admin Login</h2>
           <label>Email<input type="email" value={email} onChange={e => E(e.target.value)} required /></label>
@@ -986,9 +986,9 @@ const netSales = dailyAlcoholSales - totalExpenses;
   return (
     <div className="shell">
       <header>
-        <div className="logo"><Wine /> <span>GARDEN COURT<small>BAR & RESTAURANT</small></span></div>
+        <div className="logo"><Wine /> <span>ANKOLA<small>BAR & RESTAURANT</small></span></div>
         <div>
-          <ShieldCheck /> RAJU BAR-1 <span>{profile.full_name || session.user.email}</span>
+          <ShieldCheck /> RAJU BAR-2 <span>{profile.full_name || session.user.email}</span>
           <button onClick={() => db.auth.signOut()}><LogOut /></button>
         </div>
       </header>
