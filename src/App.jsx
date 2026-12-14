@@ -476,7 +476,7 @@ function downloadDailyPdf() {
 
       <h2>"Sri Lakshmi venkateswara swamy prasanna:"</h2>
 
-      <h1>GARDEN COURT BAR & RESTAURANT</h1>
+      <h1> ANKOLA BAR & RESTAURANT</h1>
 
       <h2>DAILY STATEMENT</h2>
 
