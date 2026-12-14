@@ -197,16 +197,18 @@ export default function App() {
 
       if (error) throw error;
 
-      (rows || []).forEach(x => {
-        const key = x.brand_id + "_" + x.volume_key;
+     (rows || []).forEach(x => {
+  const key = x.brand_id + "_" + x.volume_key;
 
-        if (
-          neededKeys.has(key) &&
-          !Object.prototype.hasOwnProperty.call(previousCB, key)
-        ) {
-          previousCB[key] = x.closing_balance ?? 0;
-        }
-      });
+  if (
+    neededKeys.has(key) &&
+    !Object.prototype.hasOwnProperty.call(previousCB, key) &&
+    x.closing_balance !== null &&
+    x.closing_balance !== undefined
+  ) {
+    previousCB[key] = x.closing_balance;
+  }
+});
 
       // Stop once every required brand-volume has a latest CB
       if (Object.keys(previousCB).length >= neededKeys.size) {
