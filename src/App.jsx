@@ -293,12 +293,16 @@ function calc(b, v) {
   // Keep the daily saved Original Price if available.
   const rate = Number(brandPrice.selling || 0);
 
-  const originalRate = Number(
-    x.original_rate ?? brandPrice.original ?? 0
-  );
+  const savedOriginalRate = Number(x.original_rate) || 0;
+const masterOriginalRate = Number(brandPrice.original) || 0;
 
-  const amount = sold * rate;
-  const invoiceValue = cb * originalRate;
+const originalRate =
+  savedOriginalRate > 0
+    ? savedOriginalRate
+    : masterOriginalRate;
+
+const amount = sold * rate;
+const invoiceValue = cb * originalRate;
 
   return {
     key,
