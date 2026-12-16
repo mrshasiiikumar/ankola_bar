@@ -358,6 +358,15 @@ function downloadDailyPdf() {
       ), 0
     );
 
+    const totalInvoiceValue = brands
+  .filter(b => b.active)
+  .reduce((sum, b) =>
+    sum + volumesFor(b.id).reduce(
+      (s, v) => s + calc(b, v).invoiceValue,
+      0
+    ), 0
+  );
+
   // Calculate expenses for the selected date
   const totalExpenseAmount = expenses.reduce(
     (sum, item) => sum + (Number(item.amount) || 0),
@@ -509,8 +518,8 @@ function downloadDailyPdf() {
 
       <div class="totals">
   Total Bottles Sold: ${totalSold}<br/><br/>
-  Total Alcohol Sales: ${formatRupees(totalAmount)}<br/><br/>
-  Total Invoice Value: ${formatRupees(totalInvoiceValue)}
+  Total business: ${formatRupees(totalAmount)}<br/><br/>
+  Total Invoice Amount: ${formatRupees(totalInvoiceValue)}
 </div>
 
       <div class="expenses-section">
