@@ -516,10 +516,14 @@ function downloadDailyPdf() {
         </tbody>
       </table>
 
-      <div class="totals">
-  Total Bottles Sold: ${totalSold}<br/><br/>
-  Total business: ${formatRupees(totalAmount)}<br/><br/>
-  Total Invoice Amount: ${formatRupees(totalInvoiceValue)}
+     <div class="totals">
+  <p>Total Bottles Sold: ${totalSold}</p>
+
+  <p>Total Business: ${formatRupees(totalAmount)}</p>
+
+  <p style="font-size: 14px; font-weight: bold;">
+    Grand Invoice Total: ${formatRupees(totalInvoiceValue)}
+  </p>
 </div>
 
       <div class="expenses-section">
