@@ -441,11 +441,17 @@ function downloadDailyPdf() {
           background: #eee;
         }
 
-        .totals {
-          margin-top: 15px;
-          font-weight: bold;
-          font-size: 12px;
-        }
+       .totals {
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: left;
+}
+
+.totals p {
+  text-align: left;
+  margin: 8px 0;
+}
 
         .expenses-section {
           margin-top: 30px;
@@ -519,10 +525,10 @@ function downloadDailyPdf() {
      <div class="totals">
   <p>Total Bottles Sold: ${totalSold}</p>
 
-  <p>Total Business: ${formatRupees(totalAmount)}</p>
+  <p>Total Business Amount: ${formatRupees(totalAmount)}</p>
 
   <p style="font-size: 14px; font-weight: bold;">
-    Grand Invoice Total: ${formatRupees(totalInvoiceValue)}
+    Total Invoice Amount: ${formatRupees(totalInvoiceValue)}
   </p>
 </div>
 
